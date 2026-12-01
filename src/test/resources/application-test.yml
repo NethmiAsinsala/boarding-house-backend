@@ -7,11 +7,11 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: create-drop
+      ddl-auto: validate
     open-in-view: false
 
   flyway:
-    enabled: false
+    enabled: true
 
 bhms:
   bootstrap-owner:

@@ -20,6 +20,9 @@ This project uses a simple feature-based Spring Boot structure so a beginner can
 - Four roles: `OWNER`, `WARDEN`, `ACCOUNTANT`, `TENANT`
 - BCrypt password hashing
 - Owner-only user-management endpoints
+- Owner and Warden room-and-bed management endpoints
+- Gender-designated rooms and bed availability statuses
+- Protection against duplicate room/bed numbers and unsafe room deactivation
 - Validation and readable API errors
 - Initial database migration
 - Unit and security integration tests
@@ -31,6 +34,7 @@ com.bhms
   common/    Shared error and status classes
   security/  Authentication and authorization
   user/      User-account feature
+  room/      Room and bed management
 ```
 
 Later features will be added in their own folders, such as `room`, `application`, `billing` and `checkout`.
@@ -124,6 +128,32 @@ http://localhost:8080/v3/api-docs
 ```
 
 Use Swagger's **Authorize** button with the Owner username and password when testing protected endpoints.
+
+## Room and bed endpoints
+
+The `OWNER` and `WARDEN` roles can use these endpoints:
+
+```text
+GET   /api/rooms
+GET   /api/rooms/{roomId}
+POST  /api/rooms
+PUT   /api/rooms/{roomId}
+PATCH /api/rooms/{roomId}/active-status
+POST  /api/rooms/{roomId}/beds
+PATCH /api/rooms/beds/{bedId}/status
+```
+
+Example room body:
+
+```json
+{
+  "roomNumber": "A-01",
+  "floor": 1,
+  "genderDesignation": "FEMALE",
+  "roomType": "SHARED",
+  "monthlyRent": 15000.00
+}
+```
 
 ## Run tests
 

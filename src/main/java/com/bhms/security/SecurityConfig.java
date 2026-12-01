@@ -31,6 +31,7 @@ public class SecurityConfig {
                                 "/v3/api-docs/**"
                         ).permitAll()
                         .requestMatchers("/api/admin/**").hasRole("OWNER")
+                        .requestMatchers("/api/rooms/**").hasAnyRole("OWNER", "WARDEN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults());
