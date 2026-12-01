@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: boarding-house-backend
+
+  datasource:
+    url: ${BHMS_DB_URL:jdbc:mysql://localhost:3306/boarding_house_db?createDatabaseIfNotExist=true&serverTimezone=Asia/Colombo}
+    username: ${BHMS_DB_USERNAME:root}
+    password: ${BHMS_DB_PASSWORD:1234}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+
+server:
+  port: ${BHMS_SERVER_PORT:8080}
+
+bhms:
+  bootstrap-owner:
+    enabled: ${BHMS_BOOTSTRAP_OWNER_ENABLED:true}
+    username: ${BHMS_OWNER_USERNAME:owner}
+    password: ${BHMS_OWNER_PASSWORD:Owner@123}
+    full-name: ${BHMS_OWNER_FULL_NAME:Boarding House Owner}
