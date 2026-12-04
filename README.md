@@ -29,6 +29,11 @@ This project uses a simple layered Spring Boot structure so a beginner can immed
 - Automatic bed suggestions for approved applications
 - Gender, room-type and floor-aware allocation ranking
 - Safe bed reservation with confirmation and database locking
+- Two-step check-in: Warden starts, Accountant completes payment
+- Deposit and first-rent records with cash or bank-deposit methods
+- Owner-approved deposit, utility and fee rate settings
+- Monthly electricity and water meter readings with consumption calculation
+- Validation that meter readings never decrease
 - Validation and readable API errors
 - Initial database migration
 - Unit and security integration tests
@@ -215,6 +220,50 @@ Tenant:
 ```text
 GET /api/allocations/me
 ```
+
+## Check-in and deposit endpoints
+
+Warden or Owner starts check-in for a reserved allocation:
+
+```text
+POST /api/check-ins/allocations/{allocationId}
+```
+
+Accountant or Owner records the deposit and first rent:
+
+```text
+POST /api/check-ins/{checkInId}/financial-record
+```
+
+Staff can list check-ins and the Tenant can view their own:
+
+```text
+GET /api/check-ins
+GET /api/check-ins?status=PENDING_PAYMENT
+GET /api/check-ins/me
+```
+
+## Rate and tariff endpoints
+
+```text
+POST  /api/rates
+GET   /api/rates
+GET   /api/rates?type=ELECTRICITY_PER_UNIT&status=APPROVED
+GET   /api/rates/active/{rateType}
+PATCH /api/rates/{rateId}/decision
+```
+
+The Accountant proposes rates. The Owner approves or rejects them.
+
+## Utility reading endpoints
+
+```text
+POST /api/utility-readings
+GET  /api/utility-readings
+GET  /api/utility-readings?roomId=1&type=ELECTRICITY
+```
+
+The first reading establishes the meter baseline. Later readings calculate consumed units from the previous month and cannot be lower than the previous reading.
 
 ## Run tests
 

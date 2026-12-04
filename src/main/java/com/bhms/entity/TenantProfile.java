@@ -1,6 +1,5 @@
 package com.bhms.entity;
 
-import com.bhms.entity.UserAccount;
 import com.bhms.enums.Gender;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

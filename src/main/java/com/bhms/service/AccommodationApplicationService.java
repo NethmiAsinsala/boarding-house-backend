@@ -9,7 +9,6 @@ import com.bhms.enums.ApplicationStatus;
 import com.bhms.exception.BusinessRuleException;
 import com.bhms.exception.ResourceNotFoundException;
 import com.bhms.repository.AccommodationApplicationRepository;
-import com.bhms.service.TenantService;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

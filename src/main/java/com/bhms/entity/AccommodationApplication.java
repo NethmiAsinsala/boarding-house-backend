@@ -1,6 +1,5 @@
 package com.bhms.entity;
 
-import com.bhms.entity.TenantProfile;
 import com.bhms.enums.ApplicationStatus;
 import com.bhms.enums.RoomType;
 import jakarta.persistence.Column;

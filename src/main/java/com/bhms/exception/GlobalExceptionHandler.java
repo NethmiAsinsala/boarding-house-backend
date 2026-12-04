@@ -1,7 +1,6 @@
 package com.bhms.exception;
 
 import com.bhms.dto.ApiErrorResponse;
-import com.bhms.exception.DuplicateUsernameException;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;

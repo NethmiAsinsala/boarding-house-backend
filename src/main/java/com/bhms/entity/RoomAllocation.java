@@ -1,7 +1,5 @@
 package com.bhms.entity;
 
-import com.bhms.entity.AccommodationApplication;
-import com.bhms.entity.Bed;
 import com.bhms.enums.AllocationStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -89,5 +87,10 @@ public class RoomAllocation {
 
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+
+    public void markCheckedIn() {
+        this.status = AllocationStatus.CHECKED_IN;
+        this.updatedAt = LocalDateTime.now();
     }
 }

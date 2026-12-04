@@ -1,0 +1,9 @@
+package com.bhms.enums;
+
+public enum RateType {
+    SECURITY_DEPOSIT,
+    ELECTRICITY_PER_UNIT,
+    WATER_PER_UNIT,
+    LATE_FEE_FIXED,
+    DEPOSIT_DEDUCTION_APPROVAL_LIMIT
+}
