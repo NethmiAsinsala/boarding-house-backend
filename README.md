@@ -1,6 +1,6 @@
 # Boarding House Management System Backend
 
-This project uses a simple feature-based Spring Boot structure so a beginner can find and understand related code easily.
+This project uses a simple layered Spring Boot structure so a beginner can immediately identify the responsibility of each class.
 
 ## Technology
 
@@ -37,16 +37,18 @@ This project uses a simple feature-based Spring Boot structure so a beginner can
 
 ```text
 com.bhms
-  common/    Shared error and status classes
-  security/  Authentication and authorization
-  user/      User-account feature
-  room/      Room and bed management
-  tenant/    Tenant registration and profiles
-  application/ Accommodation application workflow
-  allocation/ Automatic room and bed allocation
+  controller/  REST API endpoints
+  service/     Business rules and workflows
+  repository/  Database access interfaces
+  entity/      Database entity classes
+  dto/         API request and response classes
+  enums/       Fixed system values and statuses
+  exception/   Exceptions and API error handling
+  config/      Spring, security and OpenAPI configuration
+  security/    Authentication implementation
 ```
 
-Later features will be added in their own folders, such as `room`, `application`, `billing` and `checkout`.
+New modules will follow these same layers instead of mixing different class responsibilities in one package.
 
 ## Database setup
 
