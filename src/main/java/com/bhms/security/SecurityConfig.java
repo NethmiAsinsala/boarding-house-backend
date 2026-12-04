@@ -30,8 +30,16 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/tenant-registration").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("OWNER")
                         .requestMatchers("/api/rooms/**").hasAnyRole("OWNER", "WARDEN")
+                        .requestMatchers("/api/tenants/me").hasRole("TENANT")
+                        .requestMatchers(HttpMethod.GET, "/api/tenants").hasAnyRole("OWNER", "WARDEN")
+                        .requestMatchers("/api/tenants/**").hasAnyRole("OWNER", "WARDEN")
+                        .requestMatchers(HttpMethod.POST, "/api/applications").hasRole("TENANT")
+                        .requestMatchers("/api/applications/me").hasRole("TENANT")
+                        .requestMatchers(HttpMethod.GET, "/api/applications").hasAnyRole("OWNER", "WARDEN")
+                        .requestMatchers("/api/applications/**").hasAnyRole("OWNER", "WARDEN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults());

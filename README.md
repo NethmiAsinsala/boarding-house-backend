@@ -23,6 +23,9 @@ This project uses a simple feature-based Spring Boot structure so a beginner can
 - Owner and Warden room-and-bed management endpoints
 - Gender-designated rooms and bed availability statuses
 - Protection against duplicate room/bed numbers and unsafe room deactivation
+- Public tenant registration with BCrypt password hashing
+- Tenant profiles and accommodation applications
+- Warden/Owner application review with approval and rejection notes
 - Validation and readable API errors
 - Initial database migration
 - Unit and security integration tests
@@ -35,6 +38,8 @@ com.bhms
   security/  Authentication and authorization
   user/      User-account feature
   room/      Room and bed management
+  tenant/    Tenant registration and profiles
+  application/ Accommodation application workflow
 ```
 
 Later features will be added in their own folders, such as `room`, `application`, `billing` and `checkout`.
@@ -153,6 +158,32 @@ Example room body:
   "roomType": "SHARED",
   "monthlyRent": 15000.00
 }
+```
+
+## Tenant and application endpoints
+
+Tenant registration does not require authentication:
+
+```text
+POST /api/tenant-registration
+```
+
+Tenant-only endpoints:
+
+```text
+GET  /api/tenants/me
+PUT  /api/tenants/me
+POST /api/applications
+GET  /api/applications/me
+```
+
+Owner and Warden endpoints:
+
+```text
+GET   /api/tenants
+GET   /api/applications
+GET   /api/applications?status=SUBMITTED
+PATCH /api/applications/{applicationId}/decision
 ```
 
 ## Run tests
