@@ -141,4 +141,9 @@ public class AccommodationApplication {
         this.reviewedAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
     }
+
+    public void markAllocated() {
+        this.status = ApplicationStatus.ALLOCATED;
+        this.updatedAt = LocalDateTime.now();
+    }
 }

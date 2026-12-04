@@ -40,6 +40,9 @@ public class SecurityConfig {
                         .requestMatchers("/api/applications/me").hasRole("TENANT")
                         .requestMatchers(HttpMethod.GET, "/api/applications").hasAnyRole("OWNER", "WARDEN")
                         .requestMatchers("/api/applications/**").hasAnyRole("OWNER", "WARDEN")
+                        .requestMatchers("/api/allocations/me").hasRole("TENANT")
+                        .requestMatchers(HttpMethod.GET, "/api/allocations").hasAnyRole("OWNER", "WARDEN")
+                        .requestMatchers("/api/allocations/**").hasAnyRole("OWNER", "WARDEN")
                         .anyRequest().authenticated()
                 )
                 .httpBasic(Customizer.withDefaults());

@@ -26,6 +26,9 @@ This project uses a simple feature-based Spring Boot structure so a beginner can
 - Public tenant registration with BCrypt password hashing
 - Tenant profiles and accommodation applications
 - Warden/Owner application review with approval and rejection notes
+- Automatic bed suggestions for approved applications
+- Gender, room-type and floor-aware allocation ranking
+- Safe bed reservation with confirmation and database locking
 - Validation and readable API errors
 - Initial database migration
 - Unit and security integration tests
@@ -40,6 +43,7 @@ com.bhms
   room/      Room and bed management
   tenant/    Tenant registration and profiles
   application/ Accommodation application workflow
+  allocation/ Automatic room and bed allocation
 ```
 
 Later features will be added in their own folders, such as `room`, `application`, `billing` and `checkout`.
@@ -184,6 +188,30 @@ GET   /api/tenants
 GET   /api/applications
 GET   /api/applications?status=SUBMITTED
 PATCH /api/applications/{applicationId}/decision
+```
+
+## Room allocation endpoints
+
+Owner and Warden:
+
+```text
+GET  /api/allocations
+GET  /api/allocations/applications/{applicationId}/suggestion
+POST /api/allocations/applications/{applicationId}/confirm
+```
+
+Confirm an allocation using the bed returned by the suggestion endpoint:
+
+```json
+{
+  "bedId": 1
+}
+```
+
+Tenant:
+
+```text
+GET /api/allocations/me
 ```
 
 ## Run tests
